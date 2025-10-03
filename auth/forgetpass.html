@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - AyurConnect</title>
+    <meta name="description" content="Reset your AyurConnect account password.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>AyurConnect</h2>
+                        <span>Balance Through Ayurveda</span>
+                    </div>
+                </div>
+                <h1>Reset Password</h1>
+                <p>Enter your email address and we'll send you a link to reset your password</p>
+            </div>
+
+            <form class="auth-form" id="forgotForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email" 
+                            required
+                            autocomplete="email"
+                            aria-describedby="email-error">
+                    </div>
+                    <div class="input-error" id="email-error" role="alert"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="resetBtn">
+                    <span class="btn-text">Send Reset Link</span>
+                    <span class="btn-loading" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> Sending...
+                    </span>
+                </button>
+
+                <div class="form-error" id="form-error" role="alert" style="display: none;"></div>
+            </form>
+
+            <div class="auth-footer">
+                <p>Remember your password? <a href="login.html" class="login-link">Sign in here</a></p>
+                <p><a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+            </div>
+        </div>
+
+        <div class="auth-background">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

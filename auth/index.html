@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurConnect - Modern Ayurvedic Practice Management</title>
+    <meta name="description" content="Streamline your Ayurvedic practice with intelligent patient management, nutrient analysis, and personalized treatment planning.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="logo-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="loader-spinner"></div>
+            <p>Loading AyurConnect...</p>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>AyurConnect</h2>
+                    <span>Balance Through Ayurveda</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li data-no-auth-required><a href="login.html" class="nav-link btn-login">Login</a></li>
+                <li data-auth-required style="display: none;">
+                    <div class="user-menu">
+                        <button class="user-menu-toggle" aria-label="User menu">
+                            <img data-user-photo src="/api/placeholder/32/32" alt="User avatar" class="user-avatar">
+                            <span data-user-name>User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown">
+                            <a href="dashboard.html" class="dropdown-item">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <button class="dropdown-item" id="signOutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Modern Ayurvedic Practice Management</h1>
+                <p class="hero-subtitle">Streamline your practice with intelligent patient management, nutrient analysis, and personalized treatment planning.</p>
+                <div class="hero-actions">
+                    <a href="signup.html" class="btn btn-primary">Start Free Trial</a>
+                    <button class="btn btn-secondary" id="watchDemo">
+                        <i class="fas fa-play"></i> Watch Demo
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number">2,500+</span>
+                        <span class="label">Practitioners</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">50K+</span>
+                        <span class="label">Patients Managed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">99.9%</span>
+                        <span class="label">Uptime</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="preview-title">AyurConnect Dashboard</span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-card">
+                            <i class="fas fa-users"></i>
+                            <span>127 Active Patients</span>
+                        </div>
+                        <div class="preview-card">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics Dashboard</span>
+                        </div>
+                        <div class="preview-card">
+                            <i class="fas fa-leaf"></i>
+                            <span>Treatment Plans</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comprehensive Practice Management</h2>
+                <p>Everything you need to run a successful Ayurvedic practice</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Patient Management</h3>
+                    <p>Complete patient profiles with dosha analysis, medical history, and treatment tracking.</p>
+                    <ul class="feature-list">
+                        <li>Digital patient records</li>
+                        <li>Dosha assessment tools</li>
+                        <li>Treatment history</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Nutrient Analysis</h3>
+                    <p>Advanced nutritional analysis tailored to Ayurvedic principles and individual constitutions.</p>
+                    <ul class="feature-list">
+                        <li>Food database integration</li>
+                        <li>Nutritional recommendations</li>
+                        <li>Dietary tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <h3>Treatment Plans</h3>
+                    <p>Create personalized treatment protocols with herbs, lifestyle, and dietary recommendations.</p>
+                    <ul class="feature-list">
+                        <li>Custom protocols</li>
+                        <li>Herb database</li>
+                        <li>Progress tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Comprehensive reporting and analytics to track patient progress and practice growth.</p>
+                    <ul class="feature-list">
+                        <li>Progress reports</li>
+                        <li>Practice analytics</li>
+                        <li>Revenue tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Appointment Scheduling</h3>
+                    <p>Integrated scheduling system with automated reminders and calendar sync.</p>
+                    <ul class="feature-list">
+                        <li>Online booking</li>
+                        <li>Automated reminders</li>
+                        <li>Calendar integration</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>HIPAA Compliant</h3>
+                    <p>Enterprise-grade security with full HIPAA compliance for patient data protection.</p>
+                    <ul class="feature-list">
+                        <li>Data encryption</li>
+                        <li>Access controls</li>
+                        <li>Audit trails</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Intuitive Dashboard Experience</h2>
+                <p>See how AyurConnect streamlines your daily workflow</p>
+            </div>
+            
+            <div class="dashboard-demo">
+                <div class="demo-tabs">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="patients">Patients</button>
+                    <button class="tab-btn" data-tab="analytics">Analytics</button>
+                    <button class="tab-btn" data-tab="treatments">Treatments</button>
+                </div>
+                
+                <div class="demo-content">
+                    <div id="overview" class="tab-content active">
+                        <div class="demo-stats">
+                            <div class="demo-stat-card">
+                                <h4>Total Patients</h4>
+                                <div class="stat-value">127</div>
+                                <div class="stat-change positive">+12% this month</div>
+                            </div>
+                            <div class="demo-stat-card">
+                                <h4>Active Treatments</h4>
+                                <div class="stat-value">89</div>
+                                <div class="stat-change positive">+5% this week</div>
+                            </div>
+                            <div class="demo-stat-card">
+                                <h4>Monthly Revenue</h4>
+                                <div class="stat-value">$12,540</div>
+                                <div class="stat-change positive">+8% this month</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="patients" class="tab-content">
+                        <div class="demo-patient-list">
+                            <div class="patient-item">
+                                <div class="patient-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="patient-info">
+                                    <h5>Sarah Johnson</h5>
+                                    <span class="dosha-badge vata">Vata Dominant</span>
+                                    <p>Last visit: 2 days ago</p>
+                                </div>
+                                <div class="patient-actions">
+                                    <button class="btn btn-sm">View Profile</button>
+                                </div>
+                            </div>
+                            <div class="patient-item">
+                                <div class="patient-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="patient-info">
+                                    <h5>Michael Chen</h5>
+                                    <span class="dosha-badge pitta">Pitta Dominant</span>
+                                    <p>Last visit: 1 week ago</p>
+                                </div>
+                                <div class="patient-actions">
+                                    <button class="btn btn-sm">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="analytics" class="tab-content">
+                        <div class="demo-chart">
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>Practice Growth Analytics</h4>
+                                <p>Track patient outcomes and practice performance</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="treatments" class="tab-content">
+                        <div class="demo-treatments">
+                            <div class="treatment-card">
+                                <h5>Digestive Health Protocol</h5>
+                                <p>Comprehensive treatment for Agni improvement</p>
+                                <div class="treatment-tags">
+                                    <span class="tag">Herbal</span>
+                                    <span class="tag">Dietary</span>
+                                    <span class="tag">Lifestyle</span>
+                                </div>
+                            </div>
+                            <div class="treatment-card">
+                                <h5>Stress Management Plan</h5>
+                                <p>Vata balancing protocol for mental wellness</p>
+                                <div class="treatment-tags">
+                                    <span class="tag">Meditation</span>
+                                    <span class="tag">Pranayama</span>
+                                    <span class="tag">Herbs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the plan that fits your practice</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3>Starter</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">29</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>Perfect for new practitioners</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Up to 50 patients</li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-check"></i> Treatment templates</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-outline">Start Free Trial</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3>Professional</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">79</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>For established practices</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Up to 200 patients</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics</li>
+                        <li><i class="fas fa-check"></i> Custom protocols</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-primary">Start Free Trial</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">199</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>For large clinics & institutions</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited patients</li>
+                        <li><i class="fas fa-check"></i> Multi-practitioner</li>
+                        <li><i class="fas fa-check"></i> White-label options</li>
+                        <li><i class="fas fa-check"></i> Dedicated support</li>
+                        <li><i class="fas fa-check"></i> Custom integrations</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Get Started Today</h2>
+                    <p>Ready to transform your Ayurvedic practice? Our team is here to help you every step of the way.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>hello@ayurconnect.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Support Hours</h4>
+                                <p>Mon-Fri 9am-6pm EST</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="practice">Practice Name</label>
+                        <input type="text" id="practice" name="practice">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>AyurConnect</h3>
+                            <span>Balance Through Ayurveda</span>
+                        </div>
+                    </div>
+                    <p>Empowering Ayurvedic practitioners with modern practice management tools.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="signup.html">Free Trial</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="api-docs.html">API Docs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="security.html">Security</a></li>
+                        <li><a href="hipaa.html">HIPAA Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AyurConnect. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="https://linkedin.com" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://facebook.com" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>AyurConnect Demo</h3>
+                <button class="modal-close" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="demo-video">
+                    <iframe 
+                        width="100%" 
+                        height="315" 
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                        title="AyurConnect Demo Video" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p>Watch how AyurConnect can streamline your Ayurvedic practice with comprehensive management tools.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Boundary -->
+    <div id="errorBoundary" class="error-boundary" style="display: none;">
+        <div class="error-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Something went wrong</h3>
+            <p>Please refresh the page or contact support if the problem persists.</p>
+            <button onclick="window.location.reload()" class="btn btn-primary">Refresh Page</button>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
